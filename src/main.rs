@@ -1,3 +1,54 @@
+use serde::{Deserialize, Serialize};
+use serde_json::from_str;
+use std::io;
+use std::process;
+
+#[derive(Deserialize, Serialize, Debug)]
+struct Program {
+    #[serde(rename = "userId")]
+    user_id: usize,
+    id: usize,
+    title: String,
+    location: String,
+    installed: bool,
+}
+fn welcome() {
+    println!("Welcome to backpack CLI. Type help for help");
+}
+
+fn help() {
+    println!(
+        "Commands:\nExit: Quits backpack\nPrintManifest: Prints app manifest\nListPrograms: Lists all installable programs\nInstall programname: Installs specified program\nUninstall programname: Removes specified program\nCheck programname: Checks if a certain program with that title is available."
+    );
+}
+fn print_manifest() {
+    let json = std::fs::read_to_string("Manifest.json").unwrap();
+    let manifest = from_str::<Vec<Program>>(&json);
+    println!("{:#?}", manifest);
+}
+fn exit() {
+    println!("Quitting Backapck...");
+    process::exit(0);
+}
+
 fn main() {
-    println!("Hello, world!");
+    welcome();
+    let mut running = true;
+    while running {
+        let mut input = String::new();
+        io::stdin()
+            .read_line(&mut input)
+            .expect("Improper Input: Please try again.");
+        let cmd = input.trim().to_lowercase();
+        if cmd == "exit" {
+            running = false;
+        } else if cmd == "help" {
+            help();
+        } else if cmd == "printmanifest" {
+            print_manifest();
+        } else {
+            println!("Invalid Command: Please try again.")
+        }
+    }
+    exit();
 }

@@ -1,0 +1,38 @@
+[
+  {
+    "userId": 1,
+    "id": 1,
+    "title": "program1",
+    "location": "/path/to/program/1",
+    "installed": false
+  },
+  {
+    "userId": 1,
+    "id": 2,
+    "title": "program2",
+    "location": "/path/to/program/2",
+    "installed": false
+  },
+  {
+    "userId": 1,
+    "id": 3,
+    "title": "program3",
+    "location": "/path/to/program/3",
+    "installed": false
+  },
+  {
+    "userId": 1,
+    "id": 4,
+    "title": "program4",
+    "location": "/path/to/program/4",
+    "installed": false
+  },
+  {
+    "userId": 1,
+    "id": 5,
+    "title": "program5",
+    "location": "/path/to/program/5",
+    "installed": false
+  }
+
+]
