@@ -9,6 +9,7 @@ struct Program {
     user_id: usize,
     id: usize,
     title: String,
+    size: u64,
     location: String,
     installed: bool,
 }
@@ -30,6 +31,20 @@ fn exit() {
     println!("Quitting Backapck...");
     process::exit(0);
 }
+fn check(name: &str) {
+    let json = std::fs::read_to_string("Manifest.json").unwrap();
+    let manifest = from_str::<Vec<Program>>(&json).unwrap();
+
+    // Find the first program whose title matches `name` (ignoring uppercase/lowercase)
+    if let Some(program) = manifest.iter().find(|p| p.title.eq_ignore_ascii_case(name)) {
+        println!(
+            "Found! ID: {} | Size in bytes: {} | To install, run: install {}",
+            program.id, program.size, program.title
+        );
+    } else {
+        println!("No program found with the title '{}'.", name);
+    }
+}
 
 fn main() {
     welcome();
@@ -46,6 +61,8 @@ fn main() {
             help();
         } else if cmd == "printmanifest" {
             print_manifest();
+        } else if let Some(name) = cmd.strip_prefix("check ") {
+            check(name.trim());
         } else {
             println!("Invalid Command: Please try again.")
         }
