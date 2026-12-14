@@ -19,7 +19,7 @@ fn welcome() {
 
 fn help() {
     println!(
-        "Commands:\nExit: Quits backpack\nPrintManifest: Prints app manifest\nListPrograms: Lists all installable programs\nInstall programname: Installs specified program\nUninstall programname: Removes specified program\nCheck programname: Checks if a certain program with that title is available."
+        "Commands:\nExit: Quits backpack\nPrintManifest: Prints app manifest\nInstall program: Installs specified program\nUninstall program: Removes specified program\nCheck programname: Checks if a certain program with that title is available."
     );
 }
 fn print_manifest() {
@@ -37,10 +37,17 @@ fn check(name: &str) {
 
     // Find the first program whose title matches `name` (ignoring uppercase/lowercase)
     if let Some(program) = manifest.iter().find(|p| p.title.eq_ignore_ascii_case(name)) {
-        println!(
-            "Found! ID: {} | Size in bytes: {} | To install, run: install {}",
-            program.id, program.size, program.title
-        );
+        if program.installed {
+            println!(
+                "Found! ID: {} | Size in bytes: {} | Program is already installed at {}",
+                program.id, program.size, program.location
+            );
+        } else {
+            println!(
+                "Found! ID: {} | Size in bytes: {} | To install, run: install {}",
+                program.id, program.size, program.title
+            );
+        }
     } else {
         println!("No program found with the title '{}'.", name);
     }

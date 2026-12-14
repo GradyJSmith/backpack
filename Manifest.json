@@ -2,25 +2,25 @@
   {
     "userId": 1,
     "id": 1,
-    "title": "program1",
-    "size": 67,
-    "location": "/path/to/program/1",
-    "installed": false
+    "title": "LibreOffice",
+    "size": 1200000000,
+    "location": "/programs/LibreOffice",
+    "installed": true
   },
   {
     "userId": 1,
     "id": 2,
-    "title": "program2",
-    "size": 67,
-    "location": "/path/to/program/2",
-    "installed": false
+    "title": "Firefox",
+    "size": 2000000000,
+    "location": "/programs/Firefox",
+    "installed": true
   },
   {
     "userId": 1,
     "id": 3,
     "title": "program3",
     "size": 67,
-    "location": "/path/to/program/3",
+    "location": "/programs/program3",
     "installed": false
   },
   {
@@ -28,7 +28,7 @@
     "id": 4,
     "title": "program4",
     "size": 67,
-    "location": "/path/to/program/4",
+    "location": "/programs/program4",
     "installed": false
   },
   {
@@ -36,7 +36,7 @@
     "id": 5,
     "title": "program5",
     "size": 67,
-    "location": "/path/to/program/5",
+    "location": "/programs/program5",
     "installed": false
   }
 
